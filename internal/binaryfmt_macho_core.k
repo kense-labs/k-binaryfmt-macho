@@ -1,4 +1,4 @@
-namespace core;
+namespace binaryfmt_macho_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace binaryfmt_macho;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_macho_core;
 
 struct MachoInfo {
     ok:              bool = false,
@@ -21,18 +21,18 @@ fn read_commands(b: const u8[:]) -> MachoInfo {
     if b.len < 16 || b[0] != 207 || b[1] != 250 || b[2] != 237 || b[3] != 254 {
         return MachoInfo { ok: false, rc: 1, .. };
     }
-    let ncmds = core::u32_le(b, 8);
-    let szcmds = core::u32_le(b, 12);
-    if ncmds < 0 || !core::fits(b.len, 16, szcmds) {
+    let ncmds = binaryfmt_macho_core::u32_le(b, 8);
+    let szcmds = binaryfmt_macho_core::u32_le(b, 12);
+    if ncmds < 0 || !binaryfmt_macho_core::fits(b.len, 16, szcmds) {
         return MachoInfo { ok: false, rc: 2, .. };
     }
     var pos: i64 = 16;
     for _ in 0..ncmds {
-        if !core::fits(b.len, pos, 8) {
+        if !binaryfmt_macho_core::fits(b.len, pos, 8) {
             return MachoInfo { ok: false, rc: 2, .. };
         }
-        let csize = core::u32_le(b, pos + 4);
-        if csize < 8 || !core::fits(b.len, pos, csize) {
+        let csize = binaryfmt_macho_core::u32_le(b, pos + 4);
+        if csize < 8 || !binaryfmt_macho_core::fits(b.len, pos, csize) {
             return MachoInfo { ok: false, rc: 2, .. };
         }
         pos += csize;
