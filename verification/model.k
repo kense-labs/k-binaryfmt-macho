@@ -15,15 +15,15 @@ fn main() {
                 let m0: u8 = if mag == 1 { 207 } else { 0 };
                 let csz = cszs[ci];
                 let szc = szs[si];
-                let buf: u8[24] = [
+                let buf: u8[28] = [
                     m0, 250, 237, 254, 7, 0, 0, 1, 1, 0, 0, 0, szc, 0, 0, 0,
-                    25, 0, 0, 0, csz, 0, 0, 0,
+                    25, 0, 0, 0, csz, 0, 0, 0, 0, 0, 0, 0,
                 ];
                 let ci_v: i64 = csz;
                 let si_v: i64 = szc;
-                let exp = mag == 1 && si_v <= 8 && ci_v >= 8 && ci_v <= 8 && ci_v == si_v;
+                let exp = mag == 1 && si_v <= 12 && ci_v >= 8 && ci_v <= 12 && ci_v == si_v;
                 let r = binaryfmt_macho::read_commands(buf[..]);
-                let post = if exp { r.rc == 0 && r.ncmds == 1 && r.total_cmd_bytes == 8 } else { r.rc > 0 };
+                let post = if exp { r.rc == 0 && r.ncmds == 1 && r.total_cmd_bytes == si_v } else { r.rc > 0 };
                 law(idx, exp, r.ok, post);
                 idx += 1;
             }
