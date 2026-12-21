@@ -10,14 +10,14 @@ struct MachoInfo {
     total_cmd_bytes: i64  = 0,
 }
 
-fn macho_diagnostic(rc: i64) -> const u8[:] {
+inline fn macho_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid Mach-O 64-bit magic header"; }
     return "truncated or out-of-bounds Mach-O load command";
 }
 
 // Compact Mach-O64: [magic LE 0xCF,0xFA,0xED,0xFE (4), cputype(4), ncmds(4), sizeofcmds(4), cmds...]
-fn read_commands(b: const u8[:]) -> MachoInfo {
+inline fn read_commands(b: const u8[:]) -> MachoInfo {
     if b.len < 16 || b[0] != 207 || b[1] != 250 || b[2] != 237 || b[3] != 254 {
         return MachoInfo { ok: false, rc: 1, .. };
     }
