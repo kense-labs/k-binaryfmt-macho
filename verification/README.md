@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `c3f20b405ecb2bd9127586eefece0575001da595`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `193264868891b514525247c874a2b7433e6e00eb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Mach-O 64 位目标文件加载命令解析器，校验 0xFEEDFACF 魔数、命令数与每条 load_command 的 cmdsize>=8 且不越过文件末尾。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 2 个，为假的有 22 个。
 - 输入边界为魔数、ncmds、cmdsize 截断与边界组合共 32 组 Mach-O 解析验证。
